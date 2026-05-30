@@ -1278,3 +1278,264 @@ footer {
 }
 
 .footer__top-button { display: none !important; }
+
+/* FINAL RESPONSIVE + BUTTON CLARITY FIX
+   Keeps JavaScript untouched. Fixes the three unclear purple social dots
+   and improves mobile/tablet layout. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Make the 3 hero buttons readable instead of mystery dots */
+.social__list {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.social__link {
+  width: auto;
+  min-width: 104px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  gap: 8px;
+  margin-right: 0;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+.social__link i {
+  display: none;
+}
+
+.social__link::after {
+  content: attr(aria-label);
+}
+
+/* The old footer TOP button should never show */
+.footer__top-button,
+.footer__anchor,
+.footer__logo,
+.footer__logo--popper {
+  display: none !important;
+}
+
+/* Keep the correct floating contact button only */
+.mail__btn {
+  right: 28px;
+  bottom: 28px;
+}
+
+/* Tablet cleanup */
+@media (max-width: 900px) {
+  nav {
+    height: auto;
+    min-height: 88px;
+    padding: 18px 20px;
+  }
+
+  .nav__link {
+    margin: 0 8px;
+  }
+
+  .nav__link--anchor {
+    font-size: 14px;
+  }
+
+  .header {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    max-width: 100%;
+    padding: 28px 18px 72px;
+  }
+
+  #landing-page {
+    min-height: auto;
+  }
+
+  .header__content {
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .header__para {
+    max-width: 100%;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  .brand__row {
+    grid-template-columns: 1fr;
+  }
+
+  .brand__content,
+  .brand__cards {
+    width: 100%;
+  }
+
+  .project__description {
+    left: 32px;
+    right: 32px;
+    max-width: none;
+  }
+
+  .modal {
+    width: 94%;
+    height: auto;
+    min-height: 80vh;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal__half {
+    padding: 32px;
+  }
+}
+
+/* Phone cleanup */
+@media (max-width: 600px) {
+  nav {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  #personal-logo {
+    width: 54px;
+    height: 54px;
+  }
+
+  .nav__link--list {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px 12px;
+  }
+
+  .nav__link {
+    margin: 0;
+  }
+
+  .header {
+    padding: 18px 14px 72px;
+  }
+
+  .header__content {
+    padding: 22px;
+    border-radius: 26px;
+  }
+
+  .title {
+    font-size: clamp(48px, 18vw, 72px);
+    letter-spacing: -2px;
+  }
+
+  .header__para,
+  .brand__para,
+  .projects__intro {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .hero__cta {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .social__list {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .social__link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .scroll {
+    display: none;
+  }
+
+  .brand__card {
+    padding: 18px;
+  }
+
+  .section__title {
+    margin-bottom: 28px;
+  }
+
+  .project {
+    margin-bottom: 54px;
+  }
+
+  .project__wrapper {
+    border-radius: 22px;
+  }
+
+  .project__wrapper:hover .project__img {
+    filter: blur(3px);
+  }
+
+  .project__description {
+    left: 18px;
+    right: 18px;
+    padding: 0;
+  }
+
+  .project__description--title {
+    font-size: 24px;
+  }
+
+  .project__description--para {
+    font-size: 14px;
+    line-height: 1.45;
+    margin: 10px 0;
+  }
+
+  .project__description--button {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .modal {
+    flex-direction: column;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-height: calc(100vh - 40px);
+  }
+
+  .modal__half {
+    width: 100%;
+    padding: 28px 22px;
+  }
+
+  .modal__language {
+    width: 50%;
+  }
+
+  .footer__social--list {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .footer__copyright {
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .mail__btn {
+    width: 58px;
+    height: 58px;
+    right: 18px;
+    bottom: 18px;
+  }
+}
